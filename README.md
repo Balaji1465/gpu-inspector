@@ -46,8 +46,8 @@ You do not need any technical knowledge. The app tells you what to do at every s
 - A PC with **Windows 10 (version 1803 or newer) or Windows 11, 64-bit**.
 - The graphics card you want to test, **installed in that PC** with its graphics driver.
 - **Administrator rights** (the app asks when it starts; it needs them to read the card's sensors).
-- **Internet the first time** you run a test: FurMark 2 is downloaded from its official website once, and on AMD / Intel
-  cards a small sensor library is downloaded too. After that, everything works offline.
+- **Internet the first time**: the app downloads its helper tools (FurMark 2, GPU-Z and a sensor library) from their
+  official websites by itself, in the background. After that, everything works offline.
 - About **20–30 minutes** for a Quick check or **about an hour** for a Full check (see [section 5](#5-which-check-should-i-choose)).
 
 ## 3. Download and start
@@ -114,7 +114,7 @@ Options on the Dashboard:
 | **Your answers** | *Fans, ports, picture, physical condition* | The things only a person can check. |
 
 Temperatures watched: **GPU**, **VRAM (memory)** and **hotspot** (the hottest point of the chip).
-On RTX 50 cards NVIDIA hides the hotspot; install **GPU-Z** from TechPowerUp and the app reads it automatically.
+On RTX 50 cards NVIDIA hides the hotspot; the app reads it through **GPU-Z**, which it installs automatically.
 
 ## 7. Reading the result
 
@@ -218,15 +218,15 @@ They are shown so you can compare with what others report.
 No test can promise that. A pass means the card was healthy and stable for the length of the test.
 
 **Is my data sent anywhere?**
-No. The only internet use is the update check (a small file from GitHub) and the one-time download of FurMark 2 and,
-on AMD / Intel cards, the sensor library.
+No. The only internet use is the update check (a small file from GitHub) and the one-time download of the helper tools
+(FurMark 2, GPU-Z, LibreHardwareMonitor) from their official websites.
 
 ## 13. Troubleshooting
 
 | Problem | Try this |
 |---|---|
 | "No graphics card detected" | Install the card's driver from NVIDIA / AMD / Intel, restart, and open the app again. **Check this PC** shows what is missing. |
-| Some temperatures say "not reported" | Run the app as administrator. On RTX 50 cards install GPU-Z for the hotspot. Some cards simply do not have every sensor. |
+| Some temperatures say "not reported" | Run the app as administrator and connect to the internet once so it can install its tools (Tools → Install all tools). Some cards simply do not have every sensor. |
 | A test was skipped or "unavailable" | Read the note next to it in the report. Usually a download needed internet, or the card does not support that test. |
 | FurMark only ran at 1080p | FurMark can only benchmark up to your monitor's resolution. Connect a 1440p or 4K monitor for those scores. |
 | The test stopped with "safety cut-off" | The card got too hot. Check the fans and airflow, clean the dust, and see the temperatures in the report. Repeated cut-offs mean the cooler or thermal paste needs attention. |
@@ -257,7 +257,7 @@ It uses these third-party components, under their licences:
 
 - **FurMark 2** © Geeks3D — freeware; downloaded from Geeks3D on first use, never repackaged.
 - **LibreHardwareMonitor** — MPL-2.0; used only for AMD / Intel sensors, downloaded on first use.
-- **TechPowerUp GPU-Z** — optional, never included; install it yourself from techpowerup.com.
+- **TechPowerUp GPU-Z** — downloaded automatically from techpowerup.com (checked by SHA-256 and signature), never repackaged.
 - **Qt / PySide6** (LGPL-3.0), **wgpu-py** (BSD-2), **NumPy** (BSD), **pydantic** (MIT), **pyqtgraph** (MIT),
   **cryptography** (Apache-2.0 / BSD), **nvidia-ml-py** (BSD-3), **pythonnet** (MIT), **pywin32** (PSF), **Python** (PSF),
   **pci.ids** (BSD-3 / GPL-2.0+).
