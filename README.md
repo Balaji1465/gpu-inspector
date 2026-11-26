@@ -2,32 +2,265 @@
 
 **Check a used graphics card before you buy it, or prove its condition when you sell it.**
 
-GPU Inspector runs a complete health check on NVIDIA, AMD and Intel graphics cards and writes an easy-to-read report
-that anyone can understand, plus a sealed certificate that shows if someone edited it.
+GPU Inspector tests a graphics card (NVIDIA, AMD or Intel) the way a careful technician would: it checks that the card is
+genuine, tests its memory, loads it to the limit, watches the temperatures and fans, and measures its speed. At the end you
+get a clear report that explains every result in plain words, even if you know nothing about graphics cards.
 
-## Download
+**[⬇ Download the latest version](../../releases/latest)** · Windows 10 / 11, 64-bit · free
 
-Get the latest version from **[Releases](../../releases/latest)**: download `GPU-Inspector-x.y.z-lite.zip`,
-unzip it anywhere and run `GPU-Inspector.exe` (Windows 10 / 11, 64-bit).
+---
 
-Updates install from inside the app (**Settings → Updates**). Every update is signed; the app refuses anything
-that was not signed by the publisher.
+## Contents
 
-## What it checks
+1. [Who is it for?](#1-who-is-it-for)
+2. [What you need](#2-what-you-need)
+3. [Download and start](#3-download-and-start)
+4. [Your first test, step by step](#4-your-first-test-step-by-step)
+5. [Which check should I choose?](#5-which-check-should-i-choose)
+6. [What every test does (in plain words)](#6-what-every-test-does-in-plain-words)
+7. [Reading the result](#7-reading-the-result)
+8. [Buying a used card: the safe way](#8-buying-a-used-card-the-safe-way)
+9. [Selling a card: prove its condition](#9-selling-a-card-prove-its-condition)
+10. [Updates](#10-updates)
+11. [Is it safe for my card and my PC?](#11-is-it-safe-for-my-card-and-my-pc)
+12. [Frequently asked questions](#12-frequently-asked-questions)
+13. [Troubleshooting](#13-troubleshooting)
+14. [Glossary](#14-glossary)
+15. [Credits and licences](#15-credits-and-licences)
 
-- **Identity:** is it the real card? Chip, memory size, bus width and board maker are cross-checked.
-- **VRAM:** two memory tests over almost all free video memory (moving inversions + pattern test).
-- **Stability:** a full-power stress test and repeated calculations that must give identical results.
-- **Temperatures:** GPU, VRAM and hotspot (RTX 50 hotspot when GPU-Z is installed), with throttling checks.
-- **Performance:** memory bandwidth, FP32 / FP16 compute, graphics and render benchmarks, optional AI test,
-  and the **FurMark 2** score buyers and sellers know.
-- **Hands-on checks:** fans, every display port, visual artifacts and a guided physical inspection.
+---
 
-The report explains every result in plain words, says what was *not* checked, and tells you what to do next.
+## 1. Who is it for?
 
-## Notes
+| You are… | GPU Inspector helps you… |
+|---|---|
+| **Buying a used card** | find out if it is genuine, healthy and as fast as it should be, *before* you pay. |
+| **Selling a card** | show buyers a trustworthy report, so you sell faster and at a fair price. |
+| **A shop or repairer** | test cards the same way every time and hand customers a professional report. |
+| **Just curious** | see how hot your card runs, whether its memory is healthy, and how fast it really is. |
 
-- The first test needs internet once: FurMark 2 is downloaded from Geeks3D (it may not be repackaged), and on
-  AMD / Intel cards LibreHardwareMonitor (MPL-2.0) is downloaded for the sensors.
-- GPU-Z is optional and never included: install it yourself from TechPowerUp to see the RTX 50 hotspot.
-- Results describe the tested card at the time of the test; a passing test does not guarantee long-term reliability.
+You do not need any technical knowledge. The app tells you what to do at every step.
+
+## 2. What you need
+
+- A PC with **Windows 10 (version 1803 or newer) or Windows 11, 64-bit**.
+- The graphics card you want to test, **installed in that PC** with its graphics driver.
+- **Administrator rights** (the app asks when it starts; it needs them to read the card's sensors).
+- **Internet the first time** you run a test: FurMark 2 is downloaded from its official website once, and on AMD / Intel
+  cards a small sensor library is downloaded too. After that, everything works offline.
+- About **20–30 minutes** for a Quick check or **about an hour** for a Full check (see [section 5](#5-which-check-should-i-choose)).
+
+## 3. Download and start
+
+1. Open **[Releases](../../releases/latest)** and download **`GPU-Inspector-x.y.z-lite.zip`** (about 95 MB).
+2. Right-click the zip → **Extract All…** → choose any folder (Desktop, a USB stick, anywhere).
+3. Open the extracted folder and double-click **`GPU-Inspector.exe`**.
+4. Click **Yes** when Windows asks for administrator permission.
+5. The first time, the app asks whether you are a **buyer** or a **seller**. You can change this later in **Settings**.
+
+> **Windows SmartScreen warning?** New apps that are not yet widely downloaded can show "Windows protected your PC".
+> Click **More info → Run anyway**. The app only reads your card and runs tests; it never installs anything without asking.
+
+Nothing is installed into Windows: the whole app lives in the folder you extracted. To remove it, just delete the folder.
+
+## 4. Your first test, step by step
+
+1. **Close other programs**, especially games, browsers playing video, and overclocking tools such as MSI Afterburner.
+2. On the **Dashboard**, check that the right card is shown at the top (if you have more than one, pick it from the list).
+   You will see its live temperature, VRAM temperature, clock, load and power.
+3. *(Optional)* Tick **Test at factory settings**. This removes overclocks / power-limit changes for the test and puts your
+   own settings back afterwards, so the result shows the card as it left the factory.
+4. *(Buyers testing remotely)* Type the **challenge code** you gave the seller (see [section 8](#8-buying-a-used-card-the-safe-way)).
+5. Click **Start quick check** or **Start full check**.
+6. **Do not use the PC during the automatic tests.** The card will get loud and warm; that is normal. The app watches the
+   temperatures all the time and stops at once if anything gets too hot.
+7. When the automatic part is done, the app **asks you a few questions**: does every fan spin, does every display port show
+   a picture, do you see flickering or coloured dots, and a short physical inspection (stickers, connectors, screws).
+   Answer them honestly — they matter for the result. You can skip any of them.
+8. The **Results** page opens. Click **Open full report** for the detailed report.
+
+## 5. Which check should I choose?
+
+| Check | Takes | Best for |
+|---|---|---|
+| **Quick check** | ~15 min automatic + ~10 min of your answers | A first look, or a quick check at the seller's place. |
+| **Full check** | ~50 min automatic + ~10 min of your answers | Buying or selling: longest memory and stress tests, render benchmark, the most confidence. |
+| **Everything** | Full check, then your installed games and benchmarks | Seeing real frame rates in your own games as well. |
+
+Options on the Dashboard:
+
+- **FurMark 2 benchmark** (on by default) — the well-known FurMark score many buyers and sellers ask for.
+- **Render benchmark** (Full check) — how fast the card renders a 3D scene with realistic lighting.
+- **AI test** (Full check, optional) — how fast the card does the matrix maths used by AI.
+- **Test at factory settings** — see [section 4](#4-your-first-test-step-by-step).
+
+## 6. What every test does (in plain words)
+
+| Test | The question it answers | How |
+|---|---|---|
+| **Identity & originality** | *Is it the real card?* | Compares the chip, memory size, memory bus and maker IDs the card reports with what a genuine card of that model must report. Catches fake and re-labelled cards. |
+| **Idle health** | *Is it healthy when doing nothing?* | Watches temperatures, fan speeds and power while idle. |
+| **Fan test** | *Do the fans work?* | Spins the fans at different speeds and checks each one responds. Fans go back to automatic afterwards — always. |
+| **Stress test** | *Does it stay stable at full power?* | Runs the card at its power limit (a heavy "fur" graphics scene at 4K) and watches for crashes, overheating and slowing down. |
+| **Main VRAM test** | *Is the video memory healthy?* | Fills almost all free video memory, reads every bit back, flips it, and checks again — round after round. Faulty memory causes crashes and coloured dots in games. |
+| **VRAM pattern test** | *A second opinion on the memory* | Different test patterns over the memory. |
+| **Compute stability** | *Does it always calculate correctly?* | Repeats the same calculation many times; a healthy card gives the exact same answer every time. |
+| **Memory bandwidth, FP32, FP16** | *Is it as fast as it should be?* | Measures memory speed and calculation speed and compares them with the card's specifications. |
+| **Graphics benchmark** | *How fast does it draw 3D graphics?* | Frames per second at 1080p / 1440p / 4K. |
+| **FurMark 2 benchmark** | *The score everyone knows* | The official FurMark 2 benchmark (points), shown for comparison with other cards. |
+| **Render benchmark** | *How fast does it render realistic light?* | A small path tracer, the technique used by 3D animation software. |
+| **AI test** | *How fast is it for AI?* | Large matrix multiplications, checked against the correct answer. |
+| **Driver / error check** | *Did anything crash during the tests?* | Reads Windows' own error log for driver resets and hardware errors. |
+| **Your answers** | *Fans, ports, picture, physical condition* | The things only a person can check. |
+
+Temperatures watched: **GPU**, **VRAM (memory)** and **hotspot** (the hottest point of the chip).
+On RTX 50 cards NVIDIA hides the hotspot; install **GPU-Z** from TechPowerUp and the app reads it automatically.
+
+## 7. Reading the result
+
+The app gives one clear **verdict**:
+
+| Verdict | Meaning | What to do |
+|---|---|---|
+| ✅ **PASS** | Healthy card, and enough was checked to trust it. | Good to go. Keep the report. |
+| 👍 **PASS WITH LIMITATIONS** | Every test that ran passed, but some checks were skipped or could not run. | Good news, not a full guarantee. The report lists what was *not* checked. |
+| ⚠️ **CAUTION** | Works, but something is not right (for example high temperatures, a weak fan, a slow PCIe link). | Read the warnings and ask the seller about them. |
+| ❌ **FAIL** | A real fault was found (memory errors, crashes, wrong hardware, a dead fan…). | Do not buy unless the fault is explained and the price reflects it. |
+| ❓ **INCONCLUSIVE** | Too little could be tested to judge. | Run the check again, ideally the Full check. |
+
+Next to the verdict you see:
+
+- **Health score (0–100)** — points earned **in the checks that ran**. Skipped checks do not lower it; they lower the coverage.
+- **% tested** (coverage) — how much of the full test plan was actually done. A check that was only partly done counts only
+  for the part that was done.
+- **Evidence** — how complete the proof is, including the hands-on checks.
+- **Identification confidence** — how sure the app is that the card is the model it claims to be.
+
+The **full report** starts with an **"In plain words"** summary: one sentence per area ("Is the memory healthy? — Good"),
+what was not checked, and what you should do next. Below it is every measurement in detail, with charts, and a
+**glossary** at the end. It works in light and dark mode and prints neatly (**Print / save as PDF**).
+
+**Buying advice** on the Results page gives a condition grade:
+**A** excellent · **B** good / buy after checking · **C** issues to check or not enough evidence · **D** faulty or not genuine.
+
+## 8. Buying a used card: the safe way
+
+**Best: test it yourself.** Bring a USB stick with GPU Inspector, put the card in a PC (yours or the seller's), and run a
+Quick or Full check before paying.
+
+**Testing remotely?** Use a **challenge code** so a seller cannot send you an old report or one from another card:
+
+1. Think of a short code, for example `K7Q2`, and send it to the seller **just before** they test.
+2. The seller types it on the Dashboard and runs the check. The code is printed on the report.
+3. Ask the seller for the report (or the sealed certificate) **and a short video** showing the code on screen and the card in the PC.
+4. Open the report in GPU Inspector → **Verify certificate**. Any change to it shows as **TAMPERED**.
+5. At pickup, compare the card's serial number with the one in the report.
+
+**Always check yourself:** the sticker on the back of the card and on the box (model and serial must match), the power
+connector (no burnt or melted pins), screws (missing or scratched screws can mean the card was opened), and the warranty
+on the maker's website.
+
+## 9. Selling a card: prove its condition
+
+1. In **Settings**, choose **Seller**.
+2. Run a **Full check** (buyers trust it more). Answer the hands-on questions honestly.
+3. Click **Seal certificate for buyers**. The first time, the app helps you create your personal signing key.
+4. Click **Share (zip)** and send the zip to buyers over WhatsApp, e-mail or any chat app.
+5. Buyers open it in GPU Inspector → **Verify certificate**. If anything was changed, it shows as **TAMPERED**.
+
+Tip: tell buyers your key's **fingerprint** (Settings → Signing key) so they can add you as a trusted signer.
+
+## 10. Updates
+
+GPU Inspector updates itself:
+
+- Once a day it checks for a new version and shows **"Update available"**.
+- Open **Settings → Updates → Install update**, then **Restart now**. Updates are usually about 1 MB.
+- Every update is **digitally signed**. The app refuses anything that was not signed by the publisher, and if an update ever
+  fails to start, the app automatically goes back to the version it had.
+- Bigger updates (new libraries) come as a new package on the [Releases](../../releases/latest) page; the app tells you
+  when that is needed. Copy your `reports`, `keys` and `settings.json` into the new folder to keep them.
+
+## 11. Is it safe for my card and my PC?
+
+- **The tests are the same kind of load as a demanding game.** A healthy card handles them easily.
+- **Safety cut-off:** the app watches the GPU, VRAM and hotspot temperatures every second during the load tests and stops
+  immediately if a limit is reached.
+- **Fans always go back to automatic** after the fan test — also if you cancel, close the app, or it crashes.
+- **Factory-settings option** changes only the power limit and clock offsets stored in the driver, never the card's
+  firmware, and puts your settings back afterwards (also after a crash, or at the latest after a reboot).
+- **Nothing is installed** into Windows, and nothing is sent anywhere: reports stay on your PC unless you share them.
+- If a card is already faulty, a test can make the fault show (a crash or errors). That is exactly what you want to
+  know *before* you buy.
+
+## 12. Frequently asked questions
+
+**Does it work with any graphics card?**
+Yes: NVIDIA, AMD and Intel, desktop and laptop. NVIDIA cards give the most detail (temperatures, fans, card history).
+
+**Can it detect a fake card?**
+Yes. Fake and re-labelled cards report hardware that does not match the claimed model (wrong chip, memory size or memory
+bus). The identity test catches these.
+
+**Can it tell how many hours a card was used?**
+Only if the card stores it. Some NVIDIA cards report powered-on hours; many (for example the RTX 40 series) do not.
+The report says which.
+
+**Why is the verdict "PASS WITH LIMITATIONS" when everything passed?**
+Because something could not be checked — for example you skipped the fan or display-port questions, or a benchmark has
+no reference score yet. It is honest: everything tested is fine, but not everything was tested.
+
+**Why is the FurMark score not part of the verdict?**
+FurMark scores depend heavily on the PC, driver and screen resolution, so there is no fair reference to judge them by.
+They are shown so you can compare with what others report.
+
+**Does a pass guarantee the card will last?**
+No test can promise that. A pass means the card was healthy and stable for the length of the test.
+
+**Is my data sent anywhere?**
+No. The only internet use is the update check (a small file from GitHub) and the one-time download of FurMark 2 and,
+on AMD / Intel cards, the sensor library.
+
+## 13. Troubleshooting
+
+| Problem | Try this |
+|---|---|
+| "No graphics card detected" | Install the card's driver from NVIDIA / AMD / Intel, restart, and open the app again. **Check this PC** shows what is missing. |
+| Some temperatures say "not reported" | Run the app as administrator. On RTX 50 cards install GPU-Z for the hotspot. Some cards simply do not have every sensor. |
+| A test was skipped or "unavailable" | Read the note next to it in the report. Usually a download needed internet, or the card does not support that test. |
+| FurMark only ran at 1080p | FurMark can only benchmark up to your monitor's resolution. Connect a 1440p or 4K monitor for those scores. |
+| The test stopped with "safety cut-off" | The card got too hot. Check the fans and airflow, clean the dust, and see the temperatures in the report. Repeated cut-offs mean the cooler or thermal paste needs attention. |
+| Results are lower than expected | Close other programs, plug laptops into the charger, and tick **Test at factory settings**. |
+| Windows says "Windows protected your PC" | Click **More info → Run anyway** (see [section 3](#3-download-and-start)). |
+
+## 14. Glossary
+
+| Word | Meaning |
+|---|---|
+| **GPU / graphics card** | The part of the computer that draws games and video. |
+| **VRAM** | The card's own memory. Faulty VRAM causes crashes, freezes and coloured dots. |
+| **Hotspot** | The hottest point on the GPU chip. |
+| **Throttling** | The card slowing itself down to protect itself (too hot or at its power limit). |
+| **Power limit** | The most electricity the card may use. Raising it is a form of overclocking. |
+| **Overclock** | Running the card faster than the factory setting. |
+| **PCIe link** | The connection between the card and the motherboard slot. |
+| **VBIOS** | The card's built-in firmware. |
+| **Coverage** | How much of the full test plan was actually done. |
+| **Challenge code** | A short code a buyer gives a seller so a report cannot be reused from another day or card. |
+| **Sealed certificate** | A digitally signed copy of the report; any change shows as TAMPERED. |
+
+## 15. Credits and licences
+
+GPU Inspector © Balaji. All its tests (stress test, VRAM tests, compute, graphics, render and AI benchmarks) are its own code.
+
+It uses these third-party components, under their licences:
+
+- **FurMark 2** © Geeks3D — freeware; downloaded from Geeks3D on first use, never repackaged.
+- **LibreHardwareMonitor** — MPL-2.0; used only for AMD / Intel sensors, downloaded on first use.
+- **TechPowerUp GPU-Z** — optional, never included; install it yourself from techpowerup.com.
+- **Qt / PySide6** (LGPL-3.0), **wgpu-py** (BSD-2), **NumPy** (BSD), **pydantic** (MIT), **pyqtgraph** (MIT),
+  **cryptography** (Apache-2.0 / BSD), **nvidia-ml-py** (BSD-3), **pythonnet** (MIT), **pywin32** (PSF), **Python** (PSF),
+  **pci.ids** (BSD-3 / GPL-2.0+).
+
+NVIDIA, GeForce, AMD, Radeon, Intel, Arc and other names are trademarks of their owners. GPU Inspector is not affiliated
+with them. Results describe the tested card at the time of the test and are provided without warranty.
