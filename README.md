@@ -111,12 +111,26 @@ Options on the Dashboard:
 | **FurMark 2 benchmark** | *The score everyone knows* | The official FurMark 2 benchmark (points), shown for comparison with other cards. |
 | **Render benchmark** | *How fast does it render realistic light?* | A small path tracer, the technique used by 3D animation software. |
 | **AI test** | *How fast is it for AI?* | Large matrix multiplications, checked against the correct answer. |
+| **Power connector check** | *Is the 16-pin / 8-pin connector safe?* | Watches the 12 V at the card's power connector from idle to full load. A connector that is not fully pushed in, a worn cable or a weak power supply shows up as the voltage sagging - the same problem that makes 16-pin connectors overheat and melt. (Cards with power-monitoring chips, most RTX 40 / 50 boards; read through GPU-Z.) |
 | **Driver / error check** | *Did anything crash during the tests?* | Reads Windows' own error log for driver resets and hardware errors. |
 | **Your answers** | *Fans, ports, picture, physical condition* | The things only a person can check. |
 
 Temperatures watched: **GPU**, **VRAM (memory)** and **hotspot** (the hottest point of the chip), read from each card
 generation's own sensors (RTX 20/30, RTX 40 and RTX 50 all lay them out differently). On RTX 50 cards NVIDIA hides the
 hotspot; the app reads it through **GPU-Z**, which it installs automatically.
+
+**12 V power connector:** on cards that report it, the Dashboard's Power tile shows the live connector voltage
+(for example "16-pin 12.33 V") and the test page has its own **12 V connector** tile. What the numbers mean:
+
+| 12 V at the connector under load | Meaning |
+|---|---|
+| Drops less than about 0.35 V from idle | Healthy: cable, connector and power supply deliver the load cleanly |
+| Drops 0.35 - 0.8 V | More sag than ideal: push the cable fully home and re-test |
+| Below **11.4 V** | Caution: reseat the cable, use the power supply's own cable (no adapters or extensions), check the power supply and look for browned or melted pins |
+| Below **10.8 V** for 3 seconds | The test stops immediately to protect the card |
+
+If the connector sags much more than the PCIe slot, the report says the cable or connector is the likely cause rather
+than the power supply. Cards without this sensor simply skip the check; it never lowers their score or coverage.
 
 Benchmarks that have no trustworthy reference score yet (graphics, render, FurMark, AI) are shown as **INFO** with their
 measured result. They never count as "unavailable" and never lower the score or the coverage.
@@ -228,6 +242,7 @@ With **"Run automatically"** ticked, Windows Task Scheduler runs the check at th
 | VRAM, core or hotspot peak rises | +5 °C | Thermal pads, cooler, dust or airflow getting worse |
 | Memory bandwidth or compute speed drops | −5 % | Throttling or a weakening chip / memory |
 | Overall score drops | −8 points | The card's condition is getting worse |
+| 12 V power connector sags more than on day 1, or falls below 11.4 V | +0.25 V | The cable or connector is loosening or wearing |
 | Any VRAM error, calculation error, driver crash, FAIL or CAUTION | always | A real fault - keep the reports |
 
 A Full check is only ever compared with the first Full check, and a Quick check with the first Quick check, so the
@@ -254,7 +269,8 @@ GPU Inspector updates itself:
 
 - **The tests are the same kind of load as a demanding game.** A healthy card handles them easily.
 - **Safety cut-off:** the app watches the GPU, VRAM and hotspot temperatures every second during the load tests and stops
-  immediately if a limit is reached.
+  immediately if a limit is reached. On cards that report it, it also stops if the 12 V at the power connector
+  collapses (below 10.8 V).
 - **Fans always go back to automatic** after the fan test — also if you cancel, close the app, or it crashes.
 - **Factory-settings option** changes only the power limit and clock offsets stored in the driver, never the card's
   firmware, and puts your settings back afterwards (also after a crash, or at the latest after a reboot).
