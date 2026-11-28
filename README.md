@@ -21,12 +21,13 @@ get a clear report that explains every result in plain words, even if you know n
 7. [Reading the result](#7-reading-the-result)
 8. [Buying a used card: the safe way](#8-buying-a-used-card-the-safe-way)
 9. [Selling a card: prove its condition](#9-selling-a-card-prove-its-condition)
-10. [Updates](#10-updates)
-11. [Is it safe for my card and my PC?](#11-is-it-safe-for-my-card-and-my-pc)
-12. [Frequently asked questions](#12-frequently-asked-questions)
-13. [Troubleshooting](#13-troubleshooting)
-14. [Glossary](#14-glossary)
-15. [Credits and licences](#15-credits-and-licences)
+10. [Warranty Watch: test every day before the warranty ends](#10-warranty-watch-test-every-day-before-the-warranty-ends)
+11. [Updates](#11-updates)
+12. [Is it safe for my card and my PC?](#12-is-it-safe-for-my-card-and-my-pc)
+13. [Frequently asked questions](#13-frequently-asked-questions)
+14. [Troubleshooting](#14-troubleshooting)
+15. [Glossary](#15-glossary)
+16. [Credits and licences](#16-credits-and-licences)
 
 ---
 
@@ -201,7 +202,43 @@ on the maker's website.
 
 Tip: tell buyers your key's **fingerprint** (Settings → Signing key) so they can add you as a trusted signer.
 
-## 10. Updates
+## 10. Warranty Watch: test every day before the warranty ends
+
+Some faults only show up over time: thermal paste drying out, memory starting to fail, a card getting hotter week by week.
+**Warranty Watch** tests your card on a schedule and compares every run with the first one, so you notice a problem
+**while the card is still under warranty** - with dated reports as proof.
+
+**Set it up (about one minute):**
+
+1. Open **Warranty Watch** in the sidebar.
+2. Choose when it **starts**, and either a **number of days** (for example 30) or **"until the warranty ends on"** a date.
+3. Choose **how often** (every day, every 2 days, …) and **what time** (for example 21:00, when you are not gaming).
+4. Choose the weekday for the longer **Full check** (the other days run a Quick check), or Quick checks only.
+5. Tick the extras you want (factory settings, FurMark 2, render benchmark, AI test) and, if you like, a custom stress-test length.
+6. Optionally change the **alert limits** (defaults below), then click **Start the watch**.
+
+With **"Run automatically"** ticked, Windows Task Scheduler runs the check at that time even when GPU Inspector is closed
+(the PC must be on and you signed in). You can also press **Run today's check now** at any time.
+
+**You get an alert when, compared with the first run:**
+
+| What changed | Default limit | What it can mean |
+|---|---|---|
+| Hotspot-to-core gap widens | +4 °C | Thermal paste ageing or pumping out |
+| VRAM, core or hotspot peak rises | +5 °C | Thermal pads, cooler, dust or airflow getting worse |
+| Memory bandwidth or compute speed drops | −5 % | Throttling or a weakening chip / memory |
+| Overall score drops | −8 points | The card's condition is getting worse |
+| Any VRAM error, calculation error, driver crash, FAIL or CAUTION | always | A real fault - keep the reports |
+
+A Full check is only ever compared with the first Full check, and a Quick check with the first Quick check, so the
+comparisons are fair.
+
+**What you see:** the day count, runs done and missed, every alert, and a table of every run (double-click to open its full
+report). **Summary report** opens trend charts for each measurement; **Export evidence (zip)** packs the summary and every
+dated report into one file you can send to the warranty service. **Edit plan** changes the settings, **Stop watch** removes
+the schedule (your reports are kept).
+
+## 11. Updates
 
 GPU Inspector updates itself:
 
@@ -213,7 +250,7 @@ GPU Inspector updates itself:
 - Bigger updates (new libraries) come as a new package on the [Releases](../../releases/latest) page; the app tells you
   when that is needed. Copy your `reports`, `keys` and `settings.json` into the new folder to keep them.
 
-## 11. Is it safe for my card and my PC?
+## 12. Is it safe for my card and my PC?
 
 - **The tests are the same kind of load as a demanding game.** A healthy card handles them easily.
 - **Safety cut-off:** the app watches the GPU, VRAM and hotspot temperatures every second during the load tests and stops
@@ -225,7 +262,7 @@ GPU Inspector updates itself:
 - If a card is already faulty, a test can make the fault show (a crash or errors). That is exactly what you want to
   know *before* you buy.
 
-## 12. Frequently asked questions
+## 13. Frequently asked questions
 
 **Does it work with any graphics card?**
 Yes: NVIDIA, AMD and Intel, desktop and laptop. NVIDIA cards give the most detail (temperatures, fans, card history).
@@ -258,7 +295,7 @@ No test can promise that. A pass means the card was healthy and stable for the l
 No. The only internet use is the update check (a small file from GitHub) and the one-time download of the helper tools
 (FurMark 2, GPU-Z, LibreHardwareMonitor) from their official websites.
 
-## 13. Troubleshooting
+## 14. Troubleshooting
 
 | Problem | Try this |
 |---|---|
@@ -270,7 +307,7 @@ No. The only internet use is the update check (a small file from GitHub) and the
 | Results are lower than expected | Close other programs, plug laptops into the charger, and tick **Test at factory settings**. |
 | Windows says "Windows protected your PC" | Click **More info → Run anyway** (see [section 3](#3-download-and-start)). |
 
-## 14. Glossary
+## 15. Glossary
 
 | Word | Meaning |
 |---|---|
@@ -287,7 +324,7 @@ No. The only internet use is the update check (a small file from GitHub) and the
 | **Challenge code** | A short code a buyer gives a seller so a report cannot be reused from another day or card. |
 | **Sealed certificate** | A digitally signed copy of the report; any change shows as TAMPERED. |
 
-## 15. Credits and licences
+## 16. Credits and licences
 
 GPU Inspector © Balaji. All its tests (stress test, VRAM tests, compute, graphics, render and AI benchmarks) are its own code.
 
