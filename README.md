@@ -84,14 +84,14 @@ Nothing is installed into Windows: the whole app lives in the folder you extract
 | Check | Takes | Best for |
 |---|---|---|
 | **Quick check** | ~15 min automatic + ~10 min of your answers | A first look, or a quick check at the seller's place. |
-| **Full check** | ~50 min automatic + ~10 min of your answers | Buying or selling: longest memory and stress tests, render benchmark, the most confidence. |
+| **Full check** | ~50 min automatic + ~10 min of your answers | Buying or selling: longest memory and stress tests, the most confidence. |
 | **Everything** | Full check, then your installed games and benchmarks | Seeing real frame rates in your own games as well. |
 
 Options on the Dashboard:
 
 - **FurMark 2 benchmark** (on by default) — the well-known FurMark score many buyers and sellers ask for.
-- **Render benchmark** (Full check) — how fast the card renders a 3D scene with realistic lighting.
-- **AI test** (Full check, optional) — how fast the card does the matrix maths used by AI.
+- **Render benchmark** (on by default, about 30 s) — how fast the card renders a 3D scene with realistic lighting.
+- **AI test** (on by default, about 25 s) — how fast the card does the matrix maths used by AI.
 - **Test at factory settings** — see [section 4](#4-your-first-test-step-by-step).
 
 ## 6. What every test does (in plain words)
@@ -113,8 +113,12 @@ Options on the Dashboard:
 | **Driver / error check** | *Did anything crash during the tests?* | Reads Windows' own error log for driver resets and hardware errors. |
 | **Your answers** | *Fans, ports, picture, physical condition* | The things only a person can check. |
 
-Temperatures watched: **GPU**, **VRAM (memory)** and **hotspot** (the hottest point of the chip).
-On RTX 50 cards NVIDIA hides the hotspot; the app reads it through **GPU-Z**, which it installs automatically.
+Temperatures watched: **GPU**, **VRAM (memory)** and **hotspot** (the hottest point of the chip), read from each card
+generation's own sensors (RTX 20/30, RTX 40 and RTX 50 all lay them out differently). On RTX 50 cards NVIDIA hides the
+hotspot; the app reads it through **GPU-Z**, which it installs automatically.
+
+Benchmarks that have no trustworthy reference score yet (graphics, render, FurMark, AI) are shown as **INFO** with their
+measured result. They never count as "unavailable" and never lower the score or the coverage.
 
 ## 7. Reading the result
 
@@ -128,9 +132,36 @@ The app gives one clear **verdict**:
 | ❌ **FAIL** | A real fault was found (memory errors, crashes, wrong hardware, a dead fan…). | Do not buy unless the fault is explained and the price reflects it. |
 | ❓ **INCONCLUSIVE** | Too little could be tested to judge. | Run the check again, ideally the Full check. |
 
-Next to the verdict you see:
+### The overall score and tier
 
-- **Health score (0–100)** — points earned **in the checks that ran**. Skipped checks do not lower it; they lower the coverage.
+Every card gets an **overall score (0–100) and a tier**, shown on the Results page, in History and at the top of every
+report:
+
+| Tier | Score | Meaning |
+|---|---|---|
+| **S** | 95–100 | Like new |
+| **A** | 88–94 | Excellent |
+| **B** | 78–87 | Good |
+| **C** | 65–77 | Fair |
+| **D** | 50–64 | Worn |
+| **F** | below 50 | Faulty |
+
+Passing a check is not enough to score well: the overall score **grades how good each measurement was**.
+
+- **Condition (75% of the score)** — every measurement gets a grade from 0 to 100: how much headroom the GPU, VRAM and
+  hotspot temperatures keep below their limits, the hotspot-to-core gap, any thermal throttling, where the memory and
+  compute speed fall in the healthy range for that chip, and the hands-on checks. The weakest measurement counts extra,
+  so one bad value cannot hide behind good averages.
+- **Verified (25%)** — how much of the evidence was actually collected (tests, fans, ports, physical inspection).
+- **The verdict always wins:** a CAUTION verdict caps the tier at C, FAIL means tier F, and an INCONCLUSIVE run is not rated.
+
+Example: two healthy cards that both pass everything can score **93 (A, Excellent)** and **80 (B, Good)** — the second
+one runs its hotspot 21 °C above the core, a sign of ageing thermal paste. Section 2 of the report shows every grade and
+how the score was calculated.
+
+### The other numbers
+
+- **Health score (0–100)** — pass / fail points earned **in the checks that ran**. Skipped checks do not lower it; they lower the coverage.
 - **% tested** (coverage) — how much of the full test plan was actually done. A check that was only partly done counts only
   for the part that was done.
 - **Evidence** — how complete the proof is, including the hands-on checks.
@@ -174,8 +205,9 @@ Tip: tell buyers your key's **fingerprint** (Settings → Signing key) so they c
 
 GPU Inspector updates itself:
 
-- Once a day it checks for a new version and shows **"Update available"**.
-- Open **Settings → Updates → Install update**, then **Restart now**. Updates are usually about 1 MB.
+- Every time it starts, it checks for a new version. When there is one, the **Dashboard shows a banner** with the version
+  and what is new.
+- Click **Install update** on the banner (or in **Settings → Updates**), then **Restart now**. Updates are usually about 1 MB.
 - Every update is **digitally signed**. The app refuses anything that was not signed by the publisher, and if an update ever
   fails to start, the app automatically goes back to the version it had.
 - Bigger updates (new libraries) come as a new package on the [Releases](../../releases/latest) page; the app tells you
@@ -209,6 +241,11 @@ The report says which.
 **Why is the verdict "PASS WITH LIMITATIONS" when everything passed?**
 Because something could not be checked — for example you skipped the fan or display-port questions, or a benchmark has
 no reference score yet. It is honest: everything tested is fine, but not everything was tested.
+
+**Why does every healthy card not get 100?**
+Because the overall score grades *how good* each result is, not just whether it passed: a card that runs cooler, keeps
+more headroom and was fully inspected scores higher than one that only just stays inside the limits. The plain health
+score (pass / fail points) is still shown next to it.
 
 **Why is the FurMark score not part of the verdict?**
 FurMark scores depend heavily on the PC, driver and screen resolution, so there is no fair reference to judge them by.
@@ -246,6 +283,7 @@ No. The only internet use is the update check (a small file from GitHub) and the
 | **PCIe link** | The connection between the card and the motherboard slot. |
 | **VBIOS** | The card's built-in firmware. |
 | **Coverage** | How much of the full test plan was actually done. |
+| **Overall score / tier** | A grade of how good the card is (S like new to F faulty): measurements graded on headroom and speed, plus how much was verified. |
 | **Challenge code** | A short code a buyer gives a seller so a report cannot be reused from another day or card. |
 | **Sealed certificate** | A digitally signed copy of the report; any change shows as TAMPERED. |
 
