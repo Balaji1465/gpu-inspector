@@ -119,6 +119,15 @@ Temperatures watched: **GPU**, **VRAM (memory)** and **hotspot** (the hottest po
 generation's own sensors (RTX 20/30, RTX 40 and RTX 50 all lay them out differently). On RTX 50 cards NVIDIA hides the
 hotspot; the app reads it through **GPU-Z**, which it installs automatically.
 
+**Your PC's processor (CPU) temperature** is shown on the Dashboard and the test page too, read through GPU-Z. It is
+the PC, not the graphics card, so it never changes the card's score - but a CPU that overheats can make the whole PC
+switch itself off in the middle of a test:
+
+- If the CPU sits at **90 °C or more while the PC is idle**, the app warns you once: the CPU cooler is unplugged, loose
+  or failing (check the fan / pump cable on the motherboard's CPU_FAN header, the mounting and the paste).
+- Under heavy load, modern CPUs run up to about 95 °C (AMD Ryzen 7000/9000) or 100 °C (Intel) **by design** - that is normal.
+- The report shows a CPU temperature chart and says in plain words whether it stayed fine.
+
 **12 V power connector:** on cards that report it, the Dashboard's Power tile shows the live connector voltage
 (for example "16-pin 12.33 V") and the test page has its own **12 V connector** tile. What the numbers mean:
 
@@ -270,7 +279,7 @@ GPU Inspector updates itself:
 - **The tests are the same kind of load as a demanding game.** A healthy card handles them easily.
 - **Safety cut-off:** the app watches the GPU, VRAM and hotspot temperatures every second during the load tests and stops
   immediately if a limit is reached. On cards that report it, it also stops if the 12 V at the power connector
-  collapses (below 10.8 V).
+  collapses (below 10.8 V), and if the PC's CPU passes 103 °C, so a test ends cleanly instead of the PC losing power.
 - **Fans always go back to automatic** after the fan test — also if you cancel, close the app, or it crashes.
 - **Factory-settings option** changes only the power limit and clock offsets stored in the driver, never the card's
   firmware, and puts your settings back afterwards (also after a crash, or at the latest after a reboot).
@@ -317,6 +326,7 @@ No. The only internet use is the update check (a small file from GitHub) and the
 |---|---|
 | "No graphics card detected" | Install the card's driver from NVIDIA / AMD / Intel, restart, and open the app again. **Check this PC** shows what is missing. |
 | Some temperatures say "not reported" | Run the app as administrator and connect to the internet once so it can install its tools (Tools → Install all tools). Some cards simply do not have every sensor. |
+| The PC switches itself off during a test (no blue screen) | Look at the **CPU temp** tile on the Dashboard. Above about 85 °C while idle means the CPU cooler is not working (fan / pump cable on CPU_FAN, mounting, paste) - fix that first. If the CPU is cool, the power supply may be too weak for the graphics card: compare its wattage with the card maker's recommendation. |
 | A test was skipped or "unavailable" | Read the note next to it in the report. Usually a download needed internet, or the card does not support that test. |
 | FurMark only ran at 1080p | FurMark can only benchmark up to your monitor's resolution. Connect a 1440p or 4K monitor for those scores. |
 | The test stopped with "safety cut-off" | The card got too hot. Check the fans and airflow, clean the dust, and see the temperatures in the report. Repeated cut-offs mean the cooler or thermal paste needs attention. |
